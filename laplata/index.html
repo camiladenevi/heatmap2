@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>Densidad de Empleados - La Plata</title>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <meta name="viewport" content="width=device-width,
+        initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+        #map { position: absolute; top: 0; bottom: 0; right: 0; left: 0; }
+        .leaflet-container { font-size: 1rem; }
+    </style>
+</head>
+<body>
+<div style="position: fixed;
+            top: 10px; right: 10px; width: 200px; height: 170px;
+            background-color: white; border:2px solid grey; z-index:9999;
+            font-size:14px; padding: 10px; font-family: Arial, sans-serif;">
+<h4 style="margin: 0 0 10px 0;">📊 Densidad de Empleados</h4>
+<p style="margin: 2px 0;"><span style="color: #8B0000;">●</span> 50+ empleados (Alta)</p>
+<p style="margin: 2px 0;"><span style="color: #FF4500;">●</span> 21-49 empleados (Medio-Alta)</p>
+<p style="margin: 2px 0;"><span style="color: #FFD700;">●</span> 11-20 empleados (Medio)</p>
+<p style="margin: 2px 0;"><span style="color: #32CD32;">●</span> 5-10 empleados (Bajo-Medio)</p>
+<p style="margin: 2px 0;"><span style="color: #87CEEB;">●</span> 1-4 empleados (Bajo)</p>
+<hr style="margin: 8px 0;">
+<p style="margin: 0; font-size: 12px;"><b>Total: 77 empleados</b></p>
+<p style="margin: 0; font-size: 10px; color: #666;">Actualizado 30/11/2026</p>
+</div>
+<div id="map"></div>
+<script>
+// [zona, lat, lng, empleados]. Coordenadas aproximadas del centro de cada zona; no hay domicilios ni nombres.
+var ZONAS = [["LA PLATA (CASCO URBANO)", -34.9214, -57.9544, 48], ["JOAQUIN GORINA", -34.905, -58.025, 5], ["RINGUELET", -34.885, -57.997, 5], ["HERNANDEZ", -34.887, -58.064, 2], ["GONNET", -34.876, -58.013, 2], ["ABASTO", -35.003, -58.06, 2], ["CITY BELL", -34.869, -58.045, 2], ["TOLOSA", -34.893, -57.956, 2], ["MELCHOR ROMERO", -34.97, -58.03, 2], ["LOS HORNOS", -34.968, -57.996, 1], ["SAN CARLOS", -34.956, -57.94, 1], ["VILLA ELISA", -34.852, -58.085, 1], ["BERISSO", -34.87, -57.886, 1], ["VILLA ELVIRA", -34.94, -57.912, 1], ["ALTOS DE SAN LORENZO", -34.948, -57.915, 1]];
+var map = L.map("map", {center: [-34.92, -57.97], zoom: 12, zoomControl: true});
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+function categoria(n) {
+  if (n >= 50) return {color: "#8B0000", radius: 15, texto: "🔴 ALTA (50+)"};
+  if (n >= 21) return {color: "#FF4500", radius: 12, texto: "🟠 MEDIO-ALTA (21-49)"};
+  if (n >= 11) return {color: "#FFD700", radius: 10, texto: "🟡 MEDIO (11-20)"};
+  if (n >= 5)  return {color: "#32CD32", radius: 8,  texto: "🟢 BAJO-MEDIO (5-10)"};
+  return {color: "#87CEEB", radius: 6, texto: "🔵 BAJO (1-4)"};
+}
+ZONAS.forEach(function (z) {
+  var c = categoria(z[3]);
+  var m = L.circleMarker([z[1], z[2]], {
+    color: "white", fill: true, fillColor: c.color, fillOpacity: 0.8,
+    opacity: 1.0, radius: c.radius, stroke: true, weight: 2
+  }).addTo(map);
+  m.bindPopup('<div style="font-family: Arial; width: 200px;">' +
+    '<h4 style="margin: 0; color: #333;">' + z[0] + '</h4><hr style="margin: 5px 0;">' +
+    '<p style="margin: 2px 0;"><b>👥 Empleados:</b> ' + z[3] + '</p>' +
+    '<p style="margin: 2px 0;"><b>📊 Categoría:</b> ' + c.texto + '</p></div>', {maxWidth: 250});
+  m.bindTooltip('<div>' + z[0] + ': ' + z[3] + ' empleados</div>', {sticky: true});
+});
+</script>
+</body>
+</html>
