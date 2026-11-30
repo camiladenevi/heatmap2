@@ -57,6 +57,21 @@ ZONAS.forEach(function (z) {
     '<p style="margin: 2px 0;"><b>📊 Categoría:</b> ' + c.texto + '</p></div>', {maxWidth: 250});
   m.bindTooltip('<div>' + z[0] + ': ' + z[3] + ' empleados</div>', {sticky: true});
 });
+
+// Oficina Creatribe (no cuenta como empleado)
+var oficina = L.marker([-34.885185, -58.002781], {
+  zIndexOffset: 1000,
+  icon: L.divIcon({
+    className: "",
+    html: '<div style="background:#1f4e9c;color:white;border:2px solid white;border-radius:6px;' +
+          'padding:2px 7px;font:bold 12px Arial;box-shadow:0 1px 5px rgba(0,0,0,.5);white-space:nowrap;">🏢 Creatribe</div>',
+    iconSize: [90, 24], iconAnchor: [45, 12]
+  })
+}).addTo(map);
+oficina.bindPopup('<div style="font-family: Arial; width: 200px;">' +
+  '<h4 style="margin: 0; color: #333;">CREATRIBE</h4><hr style="margin: 5px 0;">' +
+  '<p style="margin: 2px 0;"><b>📍 Dirección:</b> Calle 507 Bis 1799, Manuel B. Gonnet</p></div>', {maxWidth: 250});
+oficina.bindTooltip('Creatribe', {sticky: true});
 </script>
 </body>
 </html>
